@@ -16,8 +16,8 @@
 # 2: Installing and setting up Git, Github, and Github Desktop
 
 * Before you can start using version control for your projects, you'll need to ensure that:
-1.   1. Git is installed on your device and configured.
-1.   2. You have a GitHub account you can use when using Github to use Server-based version controlling.
-1.   3. In case you prefer to use a GUI for version control, you have a Git Gui such as Github Desktop installed on your device, and configured.
+  1. Git is installed on your device and configured.
+  1. You have a GitHub account you can use when using Github to use Server-based version controlling.
+  1. In case you prefer to use a GUI for version control, you have a Git Gui such as Github Desktop installed on your device, and configured.
 
 * These materials will guide you through the installation and configuration steps, for different operating systems (Windows, Linux, Mac).
