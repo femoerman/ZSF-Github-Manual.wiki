@@ -15,3 +15,5 @@
   * If you plan to use Git over the command line (terminal), you can install the latest version of Git for Windows.
   * On ZHAW devices, Git may already be installed, but if not, or installing Git on a personal device, you can follow these instructions:
     * Navigate to [https://gitforwindows.org/](https://gitforwindows.org/), download the installer, and run it.
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/2.2.1_Image1.png]]
