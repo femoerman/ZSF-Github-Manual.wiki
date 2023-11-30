@@ -127,6 +127,7 @@ $ sudo dnf install github-desktop
 
 * Navigate to [www.github.com](http://www.github.com/), and click "sign up".
 * Follow the sign-up instructions, providing your personal email-address or ZHAW email-address, a password, and a username:
+
 [[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/2.3.1_Image4.png]]
 
 * You will be sent a verification email with a login-code.
@@ -142,6 +143,7 @@ $ sudo dnf install github-desktop
 
 * To set up your ZHAW GitHub account, navigate to https://github.zhaw.ch/.
   * You will be prompted to log in using your ZHAW credentials
+
 [[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/2.3.2_Image5.png]]
 
   * After logging in for the first time, you should have access to your ZHAW GitHub account.
