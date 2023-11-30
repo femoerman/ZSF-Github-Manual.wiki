@@ -35,8 +35,47 @@
   * If not installed, the following commands can be used (entered in the terminal) to install Git on your Linux computer:
 
     * For Ubuntu/Debian, run the following code:
-## Below is a codeblock with powershell syntax highlighting
 ```terminal
 $ sudo apt-get update
 $ sudo apt-get install git
 ```
+
+    * For Fedora, run the following code in the terminal:
+```terminal
+$ sudo yum install git
+```
+
+
+### 2.1.3: Installation on Mac computers
+* Similarly as for Linux machines, most Mac computers will come pre-installed with a version of git.
+
+  * To verify if there is a Git installation, open your terminal, and run "git --version". If installed, the command should tell you your currently installed version of Git.
+
+  * If not installed, the following command can be used (entered in the terminal) to install Git on your Mac, using Homebrew:
+```terminal
+$ brew install git
+```
+
+
+## 2.4: Configuring Git
+* After installing Git, you still need to configure your username and email. These commands are the same for all operating systems, and need to be entered in the Command prompt (Windows) or terminal (Linux, Mac, or Windows).
+* Adapt the following code block, to include your own name and email address:
+```terminal
+$ git config --global user.name "Name Lastname"
+$ git config --global user.email "example@zhaw.ch"
+```
+
+
+## 2.2: Installing GitHub Desktop
+* In case you prefer to use a graphical user interface for using Git, you can install GitHub Desktop. We here provide instructions to do so on different devices.
+
+
+### 2.2.1: Installing GitHub Desktop on ZHAW devices.
+* GitHub Desktop can be installed directly from the ZHAW software center.
+
+  * Simply open the Softwarecenter, and search for an app called "Connect" by GitHub.
+  * Click the app, and press "Install" to install it on your device.
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/2.2.1_Image3.png]]
+
+  * GitHub Desktop should now be installed on your device.
