@@ -28,10 +28,15 @@
   * Note however that depending on your operating system for ZHAW-workstations (typically for Unix based operating systemssuch as Mac or Linux)  you may need to use the command "sudo git --version", which may require additional user rights. If this is the case, you may need to contact the servicedesk, or defer to simply checking the installation status using the software center and the Graphical User Interface (see also 2.2: Installing GitHub Desktop)
 
 
-### Installation on Linux computers
+### 2.1.2: Installation on Linux computers
 * In all likelihood, Git will already be installed on your system.
 
   * To verify if there is a Git installation, open your terminal, and run "git --version". If installed, the command should tell you your currently installed version of Git.
   * If not installed, the following commands can be used (entered in the terminal) to install Git on your Linux computer:
 
     * For Ubuntu/Debian, run the following code:
+## Below is a codeblock with powershell syntax highlighting
+```terminal
+$ sudo apt-get update
+$ sudo apt-get install git
+```
