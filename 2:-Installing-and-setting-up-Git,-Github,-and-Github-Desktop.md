@@ -39,7 +39,7 @@
 $ sudo apt-get update
 $ sudo apt-get install git
 ```
-
+###
     * For Fedora, run the following code in the terminal:
 
 ```terminal
