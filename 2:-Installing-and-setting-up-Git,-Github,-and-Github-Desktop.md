@@ -35,12 +35,12 @@
   * If not installed, the following commands can be used (entered in the terminal) to install Git on your Linux computer:
 
     * For Ubuntu/Debian, run the following code:
-~~~~terminal
+```terminal
 $ sudo apt-get update
 $ sudo apt-get install git
-~~~~
+```
 
-    * For Fedora, run the following code in the terminal:
+* For Fedora, run the following code in the terminal:
 ```terminal
 $ sudo yum install git
 ```
