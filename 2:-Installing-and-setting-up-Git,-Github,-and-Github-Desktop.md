@@ -29,3 +29,9 @@
 
 
 ### Installation on Linux computers
+* In all likelihood, Git will already be installed on your system.
+
+  * To verify if there is a Git installation, open your terminal, and run "git --version". If installed, the command should tell you your currently installed version of Git.
+  * If not installed, the following commands can be used (entered in the terminal) to install Git on your Linux computer:
+
+    * For Ubuntu/Debian, run the following code:
