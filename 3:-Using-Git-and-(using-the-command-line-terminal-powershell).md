@@ -1,6 +1,6 @@
 * In this section, we will introduce the different operations that can be used to version control project, using Git over the terminal/powershell.
   * Because the Git commands will be mostly identical in all operating systems, we will provide one introduction on the use of Git.
-  * **<span style="color:red">Important</span>: One major difference to be aware though, is the way that the different operating systems hand paths:**
+  * <span style="color:red">**Important:**</span> **One major difference to be aware though, is the way that the different operating systems hand paths:**
     * **Windows systems use backslash to separate folders, and use the drive letter in combination with ":" to denote the root folder.**
       * **Example: C:\Program Files\Java\jre6\bin**
     * **Unix systems use forward slash to separate folders, and use a starting forward slash to denote a root folder (no starting forward slash means a relative folder).**
