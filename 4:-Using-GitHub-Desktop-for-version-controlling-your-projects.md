@@ -229,3 +229,42 @@ After creating the branch, it will only be present locally on the machine, not o
 * When requested, this will open up a window in your browser, going to GitHub, where you can complete the merge request:
 
 [[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/4.6_Image83.png]]
+
+
+
+## 4.7: Creating forks
+
+* Aside from creating a local copy of your repository (cloning), you can also create a separate version of a repository (a fork).
+  * Forking works both for your own repositories, as well as to create a version from a repository you don't have writing access to (e.g. someone else's publicly published code) that you can york on and use.
+  * **IMPORTANT:** When creating a fork from someone else's repository, be sure to check the license they have included with their code. Depending on the license, you may/have to:
+    * Reference them/the source of the code.
+    * Be limited in the type of use for their code (e.g. no commercial use).
+    * Have to request explicit permission from the original authors.
+    * Be free to use the code for anything.
+    * ...
+* In the next steps, we will introduce how to create a fork in GitHub and GitHub Desktop.
+
+
+### 4.7.1: Creating a fork on GitHub:
+
+* To create a fork from GitHub, navigate to the webpage of the repository that you want to create a copy from.
+  * In the top right corner, you will find a series of buttons, including one labelled "Fork":
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/4.7_Image84.png]]
+* Click on the "Fork" button, and this will lead you to a page where you can set the name you want the fork to have, the description, and whether you only wish to copy the main/master branch in your fork, or also the other branches:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/4.7_Image85.png]]
+* After specifying the settings of your fork, click "Create fork", and the forked repository will be made on your GitHub account.
+
+### 4.7.2: Creating a fork on GitHub Desktop
+
+* To create a fork on GitHub Desktop, follow the same instructions as for cloning a repository, now specifying for example the URL of the repository you wish to fork.
+* If you do not have writing access to the repository, GitHub Desktop will prompt you to create a fork, and what the fork will be used for:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/4.7_Image86.png]]
+
+* Select the first option if you are planning to contribute to the development of the main package/repository.
+* Select the second option if you simply aim to use the repository for your own work.
+* These settings can also be defined/changed, by navigating to Repository → Repository settings → Fork behaviour:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/4.7_Image87.png]]
