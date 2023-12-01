@@ -1,0 +1,2 @@
+* In this section, we'll introduce how to use GitHub Desktop to version control your projects using local or server based repositories.
+* This section requires you to have a basic understanding of the terminology related to Git. It is therefore suggested to either go through section 3, or at least study the glossary/cheat sheet linked in 3.13: Further information, to familiarize yourself with the terminology associated with Git.
