@@ -470,3 +470,230 @@ gitk --all
 ```
 
 [[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.9_Image44.png]]
+
+
+
+## 3.10: Rebase, blame, and diff: managing commits
+
+* Rebase is a git command, that allows users to change the commit messages.
+  * This may be important, if for example information was missing, or if one commit was identified as the version in which a bug was introduced, to store this information.
+  * We do, however, just as with deleting, urge caution in this case: carefully consider before changing commit messages, as to avoid that relevant information is lost. This may especially be relevant for collaborative projects, where multiple users need to be able to understand/use the commit information.
+* To rebase commits, you can use the git rebase -i HEAD^^ command. This will open an editor in the Terminal/PowerShell where you can edit the commits.
+  * Here, the number of "^" indicates the number of commits that will be opened. For example ^^ indicates 2 commits, whereas ^^^^^ indicates 5 commits.
+* Here, we will open the last 4 commits to edit, using the following command:
+```powershell
+git rebase -i HEAD^^^^
+```
+* Here, you can now indicate how you wish to change the commits
+  * For example. the reword <Commit_ID> command can be used to change the commit message.
+* After saving and closing this file (:wq/ctrl+x/f2, depending on your system), the individual commit files will be opened for you to edit.
+
+
+
+### 3.10.2: Blame
+
+* To find out which user made changes to a file we can use the blame <Filename> command, where <Filename> should be replaced by the name of the file of interest.
+  * For example in the example repository, I can use the following command, to check who changed the R-script:
+```powershell
+git blame Analysis.R
+```
+* Doing so, shows us that I have changed the file by adding 3 lines to it.
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.10_Image45.png]]
+
+
+
+### 3.10.3: Diff
+
+* The git diff <Commit ID>, where <Commit ID> should be replaced with the ID or SHA1 value of a commit of interest, can be used to compare the current repository version with the specified one.
+  * For example, I can use the following code to compare my current commit with an older commit:
+```powershell
+git diff ef980dc9
+```
+* Alternatively, with the SHA1 value, this would be:
+```powershell
+git diff ef980dc9e876e38c39991e6d2487ddb15e3ed3dc
+```
+* Additionally, as also described in 3.7: Git object structure, and looking at file changes, we can also specify two commit ID's or SHA1 values, to compare two specific commits
+
+
+
+## 3.11: Excluding files from version control: .gitignore
+
+* At times, we may want to exclude certain files from version controlling. There are several reasons we may want to do so:
+  * The files in question are large input files, that are in a format that can not easily be version controlled (e.g. video files).
+  * The files contain output files (e.g. graphs), that will change often, but we only need the final version, and the code already contains the method of generating the graph.
+  * The files contain sensitive information (e.g. API keys, password or login information), that are necessary to run the code, but should NOT be shared on public repositories.
+* Git contains a method to exclude such files or folders from version controlling, using a specific filed, called the .gitignore file.
+  * The .gitignore file is a simple text file, that contains the paths of all files that should be ignored in the repository.
+* For example, I will create in our example repository a folder called "output_files", and a text file called "api_keys.txt".
+  * If I now where to stage the changes, those files would appear in the list of files to commit:
+```powershell
+git add --all
+git status
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.11_Image46.png]]
+* I will now unstage the files with the following code:
+```powershell
+git reset
+```
+* Next I will create a .gitignore file, which contains two lines, with respectively api_keys.txt and output_data/.
+* If I now repeat staging the files, those files will no longer appear, but the .gitignore file will appear instead:
+```powershell
+git add --all
+git status
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.11_Image47.png]]
+* Finally, I commit these changes, to save the .gitignore file in the repository:
+```powershell
+git commit -m "Added .gitignore file"
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.11_Image48.png]]
+
+
+
+## 3.12: Interacting with remote repositories
+* Often, version controlled repositories will not only be stored on your computer, but will also be available as a remote repository.This can, for example be when:
+  * You back up your local repository to an online repository service (e.g. GitHub), so you can access it from different machines.
+  * You use code from an existing repository, to make a copy (clone) for your local project, that you can adapt.
+* In this introduction, we'll introduce how to back up your repository to a GitHub repository, and to interact with the online repository.
+* Note that working with remote repositories from the command line requires a bit of set-up, and is typically more convenient when using GUI's, that have built-in methods of setting up logins, that here need to be done over the command line
+
+
+
+### 3.12.1: Setting up SSH login
+* Before you can interact with GitHub repositories, you need to make sure that you can authenticate yourself to GitHub
+* This can be done by setting up your SSH login.
+  * To do so, first generate an SSH key pair:
+    * This can be done by running the following code, where you should replace [your_email@provider.com](mailto:your_email@provider.com) with your email address:
+```powershell
+ssh-keygen -t rsa -b 4096 -C "your_email@provider.com"
+```
+* This command will generate a pair of keys, and will prompt you to specify a location to save those keys in a file. Save them in the default place (don't change the folder), and specify a password.
+* After generating the keys, we can add them to our machine's SSH key manager, by using the following command for Windows (replacing path_to_key_file with the path of the file you just generated):
+```powershell
+ssh-add .ssh/id_rsa
+```
+* Note that you may need to start the SSH agent. If you get an error, first run:
+```powershell
+Get-Service -Name ssh-agent | Set-Service -StartupType Manual
+```
+* On Unix devices, you can add the key with the command:
+```terminal
+ssh-add -k .ssh/id_rsa
+```
+* You can always return a list of your currently added SSH keys using the command:
+```powershell
+ssh-add -l
+```
+* Now that you've set up the SSH key on your device, you need to add it to GitHub, so it can recognize it on your computer.
+  * To do so, navigate to GitHub, and login.
+  * Next, go to settings → SSH and GPG keys:
+
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image49.png]]
+* Click "New SSH key"
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image49.2.png]]
+* Then, give it a title, and copy the contents of the identification file to the "Key" section.
+  * You can open the identification file using the code <your-text-editor> .ssh/id_rsa.pub, for example on my windows device, this would be:
+```powershell
+notepad .ssh/id_rsa.pub
+```
+* Save the key.
+* **IMPORTANT: this key can be used to identify you to github. NEVER share it with anyone else, or store it in a file that can be accessed by others.**
+
+
+
+### 3.12.2: Adding your local repository to GitHub:
+
+* Navigate to GitHub.com (or github.zhaw.ch, if you want to use the ZHAW GitHub server, which is recommended for research projects), and click "Create a new repository.
+  * Make sure to name it the same as your local repository, and that you initiate it without a readme, license, or .gitignore file, as they may already be present in your local version.
+  * Depending on your needs, set the repository as private or public.
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image50.png]]
+* After initiating the online repository, open your terminal/PowerShell, and make sure the working directory is set to your repository folder.
+* Next, we will add the local repository to the online one.
+  * This can be done with the git remote add origin <REMOTE_URL> command, where <REMOTE_URL> should be replaced by the URL of your online repository.
+    * You will find this URL on the page after initiating your online repository:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image51.png]]
+* For example, for my project, this would be:
+```powershell
+git remote add origin https://github.com/femoerman/testrepo.git
+```
+* After setting the remote repository, you will need to verify it:
+```powershell
+git remote -v
+```
+* Finally, you can push your changes to the online repository, using the git push command:
+```powershell
+git push --set-upstream origin master
+```
+* This will open a window to verify yourself, after which the repository will be added to the online repository.
+
+
+
+### 3.12.3: Interacting with the remote repository
+
+#### 3.12.3.1: Looking at the remote repository
+
+* To look at the remote repository (verify it, see above), or check the branches, we can use the git remote command.
+  * The following command tells you the location (URL) of the remote repository:
+```powershell
+git remote -v
+```
+* We can adapt this command to also look at all the branches:
+```powershell
+git remote show origin
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image52.png]]
+
+#### 3.12.3.2: Cloning a repository
+* In this introduction page, we started by creating a local repository, and adding this to a new remote repository
+  * In many cases, we will however have the opposite situation: there exists a remote repository, that we wish to copy on our device, for example if we want to open our current repository on a different computer, so we can work there as well.
+  * This can be achieved using the git clone command <repo> <directory>, where <repo> should be replaced with the URL of the repository, and <directory> should be replaced with the folder, where you want to copy the repository. For example, in my case I could use the following command, to open another copy of my repository
+```powershell
+git clone https://github.com/femoerman/testrepo.git D:\Felix_Data\Git_repositories\SecondCopy
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image53.png]]
+* Note that you can find the URL to use, on the GitHub page of the repository:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.12_Image54.png]]
+* Note also, that for this cloning to work, you will also need to have configured the SSH keys on your device, so you can interact with the remote repository.
+
+
+
+#### 3.12.3.3: Updating local and remote repositories
+* If you're working with both remote and local repositories, you'll need to ensure that the different versions remain up to date.
+  * This can be done respectively with the push and pull commands.
+  * Push will update the remote repository with the commits you have made on your local repository:
+```powershell
+git push
+```
+* Pull on the other hand will update your local repository with any changes that have been done on the remote repository:
+```powershell
+git pull
+```
+* Be aware, that if you make changes in both the remote and local repositories simultaneously, you may create merge errors, similarly as when you change multiple branches on your local device, and may need to resolve it in a similar way.
+* To keep track of differences, you can use the branch command to compare the branches:
+  * Use git branch -r to look at the remote repository/branches:
+```powershell
+git branch -r
+```
+* Use git branch -vv to compare the local with the remote repository:
+```powershell
+git branch -vv
+```
+
+
+
+## 3.13: Further information
+
+* For a more in depth introduction into all aspects of Git, you can find a free copy of the pro Git book here: [https://git-scm.com/book/en/v2](https://git-scm.com/book/en/v2).
+* A quick overview/cheat sheet with Git commands can also be found here: [https://about.gitlab.com/images/press/git-cheat-sheet.pdf](https://about.gitlab.com/images/press/git-cheat-sheet.pdf).
