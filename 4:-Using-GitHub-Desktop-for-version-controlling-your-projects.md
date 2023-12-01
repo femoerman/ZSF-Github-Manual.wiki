@@ -245,7 +245,7 @@ After creating the branch, it will only be present locally on the machine, not o
 * In the next steps, we will introduce how to create a fork in GitHub and GitHub Desktop.
 
 
-### 4.7.1: Creating a fork on GitHub:
+### 4.7.1: Creating a fork on GitHub
 
 * To create a fork from GitHub, navigate to the webpage of the repository that you want to create a copy from.
   * In the top right corner, you will find a series of buttons, including one labelled "Fork":
