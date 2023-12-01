@@ -155,4 +155,120 @@ got commit -m "Introduced mistakes"
 git show HEAD
 ```
 
-[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.3_Image15.png]]
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.6_Image15.png]]
+* Note how in this case, Git informs us that we have changed, not created files, and that we have added (insertions) lines to those files
+* If we now check the history (log) of our project, we will see that there are two different versions:
+```powershell
+git log
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.6_Image16.png]]
+* To first check a specific version (without actually reverting), we can use the "git checkout <Commit ID>" command, where <Commit ID> should be replaced with the SHA1 value. For example, if I want to check out my initial commit, I can do so using:
+```powershell
+git checkout 4fb1693bbef57ac8f85de57c0532c49973aff2db
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.6_Image17.png]]
+* Note that Git will give us a warning that we are now in a "detached HEAD state", meaning we are looking at, and potentially making changes to a version which is not the most recent version. We can either discard the changes we make in this state, or you can use it to create a new branch of your project, at this point in the development stage.
+* To go back to the most recent stage of the master branch, you can use the "git checkout master" command, which will return the current version to the most recent commit in the master branch. Note that the same is possible also with different branches (git checkout branchname):
+```powershell
+git checkout master
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.6_Image18.png]]
+* To fully roll back changes our project to a previous version, we can use the "git revert <Commit ID>" command, where <Commit ID> should be replaced with the SHA1 value of the commit that we want to revert. For example, if I want to revert to the initial commit for my project, I can use the following code, to undo the mistakes I introduced in this commit:
+```powershell
+git revert b03285f353bac7e956d5077a6c7b2341a66121d5
+```
+* This will open an edit window (within powershell) where you can write a message to store in the revert changes. After adding a message, press ":x!" to close the editor.
+* The revert changes have now been staged, but you still need to stage and commit them, to save the new version, with the reverted changes:
+```powershell
+git add --all
+git commit -m "reversed changes"
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.6_Image19.png]]
+* **Important! One should not use this method to try and revert the initial commit, as this may break the repository!****Important! One should not use this method to try and revert the initial commit, as this may break the repository!**
+
+
+
+## 3.7: Git object structure, and looking at file changes
+* One of the biggest advantages of using Git, is that we can also compare specific version of files with one another, to see the exact changes that have happened in the code.
+  * Note that this is only possible for binary (text) files, such as analysis code, .csv and .txt files, etc. For other files (e.g. Word files), this will not work.
+* Before we start with comparing file changes, we will briefly discuss how Git works in terms of object structures, and introduce a couple of terms:
+  * Our Working Tree is the folder, including all subfolders, files, code, that we are keeping track of in the project. When you first make changes, they are stored in the Working Tree: the files are changed on your computer, but any new files or changes to existing files are not yet stored in the repository.
+  * The Index is the space where we stage or add any changes. These are files marked to store in the next version saved in the Repository, but have not yet been saved in the repository. In summary, your index will contain information for each file that has been changed, since the last commit (as well as some information on your filesystem).
+  * The repository contains the entire history of the file changes. Whenever we commit, the changed stored in the index will now be saved in the repository. This history stored in the repository is therefore a collection of changes, that had been stored in the index between commits. This information allows us to reconstruct each subsequent change to the project, that has been committed, starting from the initial commit.
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image20.png]]
+* Here is a representation of the structure of a repository:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image21.png]]
+
+* A repository consists of a series of commits (blue), which represent the different versions of the project. Each commit references a single Tree (folder; grey).
+* Within each project, a Tree is present, which contains other subfolders and Blobs (objects that store data, usually files).
+* Commits can also be marked with specific information, called "Tags". These reference important versions or other relevant information.
+  * For example, branch names, such as "master" are tags, but also for example HEAD, which is the tag for the current version. One can also specify own important commits, such as a version (e.g. v2.0), or mark a branch as used for development (e.g. experimental; test; bugfix).
+
+
+
+To compare the individual files, we can use the "git diff" code.
+* Before we do so, we will make some changes to our files, to create two more commits that we can compare.
+  * In a first step, I will add to both data files the following lines
+    * Entry 1
+    * Entry 2
+    * Entry 3
+  * In a next step, I will add to the script
+    * library(tidyverse)
+  * I will then stage and commit the files, using:
+```powershell
+git add --all
+git commit -m "Added new content"
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image22.png]]
+* Next, I will delete "Entry 2" from data_1.txt, and "Entry 3" from data_2.csv, as well as ad Entry 4 to data:2.csv, and change Entry 1 to Entry 11 in data_2.csv.
+* I will then again stage the changes, with:
+```powershell
+git add --all
+```
+* Now that we have some different versions of the files, let's compare them. We have several ways of comparing files:
+  * Compare the working tree with the Index: "git diff <Filename>", where <Filename> is replaced by the file we want to look at in more detail.
+    * This shows us how our current that we are working tree, differs from the changes we have already changed.
+    * For example, for data_2.csv, this would be:
+```powershell
+git diff data_2.csv
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image23.png]]
+* Here, we can see that we have made several changes, including adding lines (green), removing lines (red), and unchanged lines (white).
+* Were we to make some changes to the file, for example add an entry "Entry 5", and rerun the code, a new line will have been added, showing that we made this change:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image24.png]]
+
+* We can also compare the staged files (in the index) with the committed versions in the repository. This can be done by adding the -staged option to out code.
+  * For example, let's stage the changes we made to the data2 file, and compare the index with the repository:
+```powershell
+git add --all
+git diff -staged data_2.csv
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image25.png]]
+* Given that we've staged all our changes at this point, note that these changes are the same as before, as we now have all these changes stored in the index, but the version in the repository is still the same.
+* If we commit the code, and rerun the previous line, we will now no longer get an output, as the versions in the index and the repository are exactly the same:
+```powershell
+git commit -m "Added entry"
+git diff -staged data_2.csv
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image26.png]]
+
+
+
+* Lastly, we can also compare specific commits. This can be done with the code "git diff <Commit 1> <Commit 2>", where the <Commit 1> and <Commit 2> should be replaced with the SHA1 values of the commits (note that also commit ID's, rather than SHA1 values can be used).
+  * Say for example, I want to compare the difference between the first commit and the most recent commit, we can do this as:
+```powershell
+git diff 4fb1693bbef57ac8f85de57c0532c49973aff2db 4ab23020dff1ba41e9a4c44729be0a2adcafcb93
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image27.png]]
