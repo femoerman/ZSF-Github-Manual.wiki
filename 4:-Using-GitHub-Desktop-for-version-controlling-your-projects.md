@@ -89,7 +89,7 @@
 
 
 
-## 4.4: Making and comitting changes to a repository
+## 4.4: Making and committing changes to a repository
 
 * Now that we have introduced the layout of the repository page in GitHub desktop, we can make some edits to our test repository, and commit them.
   * For this exercise, I will add "Entry 7" to data_1.txt, I will replace "Entry 4" with "Entry 8" in data_2.csv, I will delete library("car") from the Analysis.R file, and I will delete the new_info.txt file. Additionally, because I opened my R script in Rstudio, it automatically also generated an Rhistory file. We will add this to the .gitignore folder later, but for the moment, I will leave it in to show it in GitHub Desktop.
