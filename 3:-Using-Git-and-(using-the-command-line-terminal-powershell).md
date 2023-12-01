@@ -272,3 +272,201 @@ git diff 4fb1693bbef57ac8f85de57c0532c49973aff2db 4ab23020dff1ba41e9a4c44729be0a
 ```
 
 [[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.7_Image27.png]]
+
+
+
+## 3.8: Creating and managing branches
+
+### 3.8.1: Git branches
+
+* As previously discussed, Git allows you to create separate branches of a repository
+  * Branches represent separate development lines of a repository.
+    * At the moment you create a branch, a copy of the project will be made at this particular point of the development.
+    * Any changes you make will be only in the currently active branch, whereas the other branch will not be affected.
+    * At a later point, you can then potentially merge the branches again, incorporating the changes of one branch into the other branch.
+  * Repository branches can be used for several reasons. Here are some common reasons as to why you may want to use branches:
+    * You want to create an experimental/working branch, in which you make any changes, while keeping a separate branch with the stable code, that can be accessed by users of the code. This allows you to implement changes that can potentially break the code, or cause bugs, without end-users of the code being affected. When you have finished developing and testing the code in the experimental branch, you can then incorporate the changes in the main branch, so users gain access to the new version.
+    * You want to create two separate versions of an original code. For example, you developed some general analysis pipeline, and now want to fine-tune the code for specific projects. You can then create branches for each of the project, while maintaining the original code as a template.
+    * You want to have multiple users adapt code in parallel, without interfering with each other. The code of the different parallel development lines can then later be reintegrated in one branch, after both parties have finished their changes.
+
+
+### 3.8.2: Creating a Git branch
+
+* One can create Git branches using the "git branch <Branch name>" code, where <Branch name> should be replaced by the name/label you want to associate with your branch.
+  * For example, for our exercise project, I will create a new branch labelled "experimental", using the following code:
+```powershell
+git branch experimental
+```
+* We can then use the "git branch" command, to see a list of all branches, currently associated with out repository.
+```powershell
+git branch
+```
+* When we do so, we see that there are now two branches: master, and experimental:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.2_Image28.png]]
+* Also note, that currently the master branch is still active, indicated here by the green colour and the asterisk next to the branch name
+* To switch our active branch to the experimental one, we can use the "git checkout <Branch name>" code, where <Branch name> should be replaced by the name/label of the branch you want to activate. Afterwards, we will again list the branches, to verify that we switched the active branch:
+```powershell
+git checkout experimental; git branch
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.2_Image29.png]]
+* Note that now, the experimental branch is marked green and has the asterisk next to it, indicating that this branch has indeed been activated
+
+
+### 3.8.3: Managing and merging branches
+
+* Here, we will introduce how to manage branches, especially how to merge content from one branch into another branch.
+* Before we can do so, we will first need to make some changes to our experimental branch, before we can merge it into our master branch.
+  * To do so, I will open the R-script (Analysis.R), and add a two new lines to it: library("car") and rm(list=ls()).
+  * Next, I will stage the changes and commit them:
+```powershell
+git add --all
+git commit -m "Updated R-script"
+```
+* To see the whole structure of the repository, including changes in all branches, we can use either one of the following lines of code:
+```powershell
+gitk --all
+git log --all --decorate --oneline --graph
+```
+* The gitk command will open the graphical repository browser, that comes packed with Git:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.3_Image30.png]]
+* It shows us all the commits that have been made so far, as well as the different branches, and that currently the experimental branch is active.
+* The git log command gives a bit simpler information, directly displayed in the terminal/PowerShell:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.3_Image31.png]]
+* Note here also that our experimental branch has the "HEAD" flag, as this is currently the active branch.
+* To merge the changes we have done in the experimental branch, into the master branch, we can use the following steps:
+  * First, we will activate our master branch again (git checkout command)
+  * Next, we can use the "git merge <Branch name>" command, where <Branch name> should be replaced by the branch name of the source branch (here, experimental), to merge those contents into the active branch.
+  * Finally, we can use the gitk -all command, to check the changes to our repository
+```powershell
+git checkout master
+git merge experimental
+gitk --all
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.3_Image32.png]]
+* Note, that now our master and experimental branch are on the same level, in the graphical repository browser:
+
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.3_Image33.png]]
+
+
+
+### 3.8.4: Deleting a branch
+
+* In some cases, we may afterwards want to delete certain branches, that for example have been abandoned/are no longer maintained. This can be done with the "git branch -d <Branch name>" command, where <Branch name> should be replaced by the name of the branch that should be deleted.
+* Deleting does not truly delete the information, but makes it invisible in the repository, so the branch can no longer easily be accessed.
+  * In our example, we will delete the experimental branch from our repository:
+```powershell
+git branch -d experimental
+gitk --all
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.4_Image34.png]]
+* **IMPORTANT: Caution should be taken with deleting branches, as this operation is trickier to reverse (although luckily possible). One should therefore make very certain that a branch should really be deleted, before doing so. If in any doubt, it is better to err on the side of caution, and not delete the branch: if the repository anyway only consists of text files, the branch likely does not add much to the memory, and therefore it is better to leave it as is, if you're uncertain.**
+
+
+
+### 3.8.5: Merge conflicts
+
+* At times, it may happen that there are merge conflicts between two branches.
+  * For example, if we try to merge two branches, both of which have been changed to create a file with the same name, or the same file has been changed in both branches, this may create a merge conflict, as it will be unclear to git, which version it should use in this case.
+* To simulate this problem, I will create a new branch, and then create a new file in both branches.
+  * Here, I will create a new branch "experimental_2", and activate this branch:
+```powershell
+git branch experimental_2
+git checkout experimental_2
+```
+* I will then create a text file called "new_info.txt", and add the text "experimental" on the first line.
+  * I will then stage and commit these changes:
+```powershell
+git add new_info.txt
+git commit -m "added experimental new info"
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image35.png]]
+* Next, I will switch to the master branch, and create a file with the same name, now containing the text "master"
+```powershell
+git checkout master
+```
+* As before, I will then stage and commit the file:
+```powershell
+git add new_info.txt
+git commit -m "added master new info"
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image36.png]]
+* After creating the new files in both branches, I will try to merge the experimental_2 branch in the master branch:
+```powershell
+git merge experimental_2
+```
+* As you can see, this now creates an error, as git does not know which file/version of the file to use during the merge:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image37.png]]
+* We can get additional information on the problem, when we use the git merge moreinfo command, and git tells us to resolve the merge conflict, before it can proceed:
+```powershell
+git merge moreinfo
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image38.png]]
+* To resolve the problems, we have two options:
+  * Solution 1: Abort the merge
+  * Solution 2: resolve the conflict
+* Solution 1: Abort the merge
+  * This solution does not truly resolve the conflict, but instead cancels the merge command which has been given. This allows you to manually resolve the conflict in the branches, before reattempting the merge.
+  * To cancel a merge, use the following command:
+```powershell
+git merge abort
+```
+* Solution 2: Resolve the merge conflict
+  * We can resolve a merge conflict, by telling git to add the conflicted files. To get a list of the affected files, we can use the "git status" command:
+```powershell
+git status
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image39.png]]
+* Here, we can for example see that in our case, the "new_info.txt" file has been changed in both branches.
+* We can now use the add and commit commands to resolve the conflict and update the affected file. After doing so, the merge conflict will be resolved:
+```powershell
+git add new_info.txt
+git commit -m "file merger"
+git status
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image40.png]]
+* When we open the affected file, it will now contain information of the content present in both versions, that we can manually change:
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.8.5_Image41.png]]
+* Here, the <<<<<<< indicates the changes in the HEAD (master) branch, >>>>>>> indicates the changes in the experimental_2 branch, and ======= indicates the separation between the two files.
+
+
+
+## 3.9: Tags
+* As also previously discussed, Tags indicate information about our branches. On example you have already seen is the HEAD tag, which indicates the currently active branch.
+* To check the user created tags, we can can use the git tag command. However, as we have not yet created new tags, this will currently return nothing:
+```powershell
+git tag
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.9_Image42.png]]
+* To create a new tag, we can use the git tag <label> command, where <label> should be replaced with the label name you want to assign.
+  * For example, say that our current version of the master branch is the first main version of the code, we may want to label it v1.0, whereas we may want to mark our experimental_2 branch as experimental. We can do so with the following code:
+```powershell
+git tag v1.0
+git checkout experimental_2
+git tag experimental
+git checkout master
+git tag
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.9_Image43.png]]
+* Note how now, there are two tags associated with out repository: v1.0 and experimental.
+  * One can also see the tags in the graphical repository browser:
+```powershell
+gitk --all
+```
+
+[[https://github.com/femoerman/ZSF-Github-Manual/blob/main/Images/3.9_Image44.png]]
