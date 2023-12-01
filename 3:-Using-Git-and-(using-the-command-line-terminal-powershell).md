@@ -475,6 +475,8 @@ gitk --all
 
 ## 3.10: Rebase, blame, and diff: managing commits
 
+### 3.10.1: Rebase
+
 * Rebase is a git command, that allows users to change the commit messages.
   * This may be important, if for example information was missing, or if one commit was identified as the version in which a bug was introduced, to store this information.
   * We do, however, just as with deleting, urge caution in this case: carefully consider before changing commit messages, as to avoid that relevant information is lost. This may especially be relevant for collaborative projects, where multiple users need to be able to understand/use the commit information.
